@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cash Flow Rescue Planner Pro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f4f8f5;
+      --panel: #ffffff;
+      --panel-soft: #f8fcf8;
+      --text: #163126;
+      --muted: #5f786b;
+      --primary: #174d38;
+      --primary-2: #1f6b4d;
+      --primary-3: #2f8a64;
+      --accent: #c8e6d6;
+      --line: #d7e7dc;
+      --good: #1d8f5a;
+      --warn: #c9871e;
+      --bad: #b9473d;
+      --shadow: 0 12px 32px rgba(23, 77, 56, 0.10);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eef6f0 0%, #f8fcf8 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      border-radius: 28px;
+      padding: 34px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -50px;
+      width: 260px;
+      height: 260px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.93);
+      max-width: 850px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .hero-box {
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 20px;
+      padding: 18px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-box h3 {
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+
+    .hero-box p {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .price-tag {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .input-panel {
+      padding: 24px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .panel-title {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .field small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 0.98rem;
+      outline: none;
+      color: var(--text);
+    }
+
+    .field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #eef7f1;
+      color: var(--primary);
+      border: 1px solid var(--line);
+    }
+
+    .results {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fcf8 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .metric-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .metric-hint {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .section {
+      padding: 24px;
+    }
+
+    .section-title {
+      font-size: 1.28rem;
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .progress-item {
+      margin: 16px 0;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 14px;
+      background: #e7f0ea;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary-2), var(--primary-3));
+      transition: width 0.4s ease;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .soft-box {
+      border: 1px solid var(--line);
+      background: var(--panel-soft);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .soft-box h4 {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .score-ring {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      margin: 10px auto 0;
+      background: conic-gradient(var(--primary-2) 0deg, var(--primary-3) 0deg, #e4efe7 0deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .score-ring::before {
+      content: "";
+      width: 105px;
+      height: 105px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .score-center {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .score-center .big {
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-center .small {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    .chart-panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fcfffc, #f4faf5);
+      padding: 18px;
+    }
+
+    .chart {
+      height: 270px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 14px;
+    }
+
+    .col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: end;
+      height: 100%;
+    }
+
+    .bar {
+      width: 58px;
+      max-width: 100%;
+      min-height: 8px;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(180deg, var(--primary-3), var(--primary));
+      transition: height 0.4s ease;
+    }
+
+    .bar-label {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .bar-value {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .diagnosis-box {
+      background: linear-gradient(180deg, #f7fcf8, #eef8f1);
+      border-left: 6px solid var(--primary);
+      padding: 18px;
+      border-radius: 16px;
+      line-height: 1.7;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .tag.good {
+      background: rgba(29,143,90,0.12);
+      color: var(--good);
+    }
+
+    .tag.warn {
+      background: rgba(201,135,30,0.14);
+      color: var(--warn);
+    }
+
+    .tag.bad {
+      background: rgba(185,71,61,0.12);
+      color: var(--bad);
+    }
+
+    .list {
+      padding-left: 18px;
+      line-height: 1.7;
+    }
+
+    .list li {
+      margin-bottom: 6px;
+    }
+
+    .report-box {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .report-item {
+      background: #fbfefc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .sales-section {
+      background: linear-gradient(135deg, #173f30, #215943);
+      color: #fff;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .sales-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .sales-section p {
+      color: rgba(255,255,255,0.92);
+    }
+
+    .sales-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .sales-card {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .sales-card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .sales-card p {
+      font-size: 0.92rem;
+    }
+
+    .cta-box {
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .cta-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 14px 0 4px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1150px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .input-panel {
+        position: static;
+      }
+
+      .hero-grid,
+      .analysis-grid,
+      .sales-grid,
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .wrap {
+        padding: 14px;
+      }
+
+      .hero-grid,
+      .analysis-grid,
+      .sales-grid,
+      .card-grid,
+      .report-grid,
+      .button-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .bar {
+        width: 42px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .input-panel,
+      .button-grid,
+      .sales-section,
+      .footer {
+        display: none !important;
+      }
+
+      .hero,
+      .sales-section {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc;
+      }
+
+      .hero p,
+      .sales-section p {
+        color: #333 !important;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-card,
+      .panel,
+      .report-box {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Cash Flow Rescue Planner Pro</h1>
+          <p>
+            A premium problem-solving business app for freelancers, coaches, consultants,
+            service providers, creators, and small business owners who need to quickly
+            diagnose cash pressure and generate a usable action plan.
+          </p>
+          <div class="hero-badges">
+            <span class="badge">Problem-Solving Tool</span>
+            <span class="badge">Instant Diagnosis</span>
+            <span class="badge">7-Day Rescue Plan</span>
+            <span class="badge">30-Day Improvement Plan</span>
+            <span class="badge">Print / Save PDF</span>
+          </div>
+        </div>
+        <div class="hero-box">
+          <h3>Suggested Digital Product Offer</h3>
+          <p>
+            Sell this as a paid standalone app for business owners who want a faster way
+            to identify where their money problems are coming from.
+          </p>
+          <p><strong>Good price points:</strong> $19, $27, $37, or bundle it with a guide at $47.</p>
+          <div class="price-tag">$27–$47</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="panel input-panel">
+        <h2 class="panel-title">Business Inputs</h2>
+        <p class="sub">
+          Enter monthly business figures below. Then calculate a diagnosis and
+          produce a report you can save as PDF.
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="businessType">Business Type</label>
+            <select id="businessType">
+              <option value="freelancer">Freelancer</option>
+              <option value="coach">Coach / Consultant</option>
+              <option value="agency">Small Agency</option>
+              <option value="creator">Digital Creator</option>
+              <option value="service">Service Business</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="revenue">Monthly Revenue ($)</label>
+            <input type="number" id="revenue" placeholder="8000" min="0" />
+            <small>Total money coming in during a normal month.</small>
+          </div>
+
+          <div class="field">
+            <label for="fixedExpenses">Monthly Fixed Expenses ($)</label>
+            <input type="number" id="fixedExpenses" placeholder="2500" min="0" />
+            <small>Rent, subscriptions, salaries, utilities, recurring tools.</small>
+          </div>
+
+          <div class="field">
+            <label for="variableExpenses">Monthly Variable Expenses ($)</label>
+            <input type="number" id="variableExpenses" placeholder="1200" min="0" />
+            <small>Ads, travel, extra contractor work, supplies, marketing.</small>
+          </div>
+
+          <div class="field">
+            <label for="outstandingInvoices">Outstanding Invoices ($)</label>
+            <input type="number" id="outstandingInvoices" placeholder="3000" min="0" />
+            <small>Money earned but not yet collected.</small>
+          </div>
+
+          <div class="field">
+            <label for="paymentDelay">Average Client Payment Delay (days)</label>
+            <input type="number" id="paymentDelay" placeholder="21" min="0" />
+            <small>How long clients typically take to pay.</small>
+          </div>
+
+          <div class="field">
+            <label for="clients">Number of Active Clients</label>
+            <input type="number" id="clients" placeholder="4" min="1" />
+            <small>Used to assess concentration risk.</small>
+          </div>
+
+          <div class="field">
+            <label for="avgRevenueClient">Average Revenue Per Client ($)</label>
+            <input type="number" id="avgRevenueClient" placeholder="2000" min="0" />
+            <small>Your average monthly revenue per client.</small>
+          </div>
+
+          <div class="field">
+            <label for="pricingConfidence">Pricing Confidence (1–10)</label>
+            <input type="number" id="pricingConfidence" placeholder="5" min="1" max="10" />
+            <small>Higher means you believe you charge properly for value.</small>
+          </div>
+
+          <div class="field">
+            <label for="leadFlow">Lead Generation Consistency (1–10)</label>
+            <input type="number" id="leadFlow" placeholder="4" min="1" max="10" />
+            <small>Higher means your pipeline is healthy and steady.</small>
+          </div>
+
+          <div class="field">
+            <label for="cashReserve">Emergency Cash Reserve ($)</label>
+            <input type="number" id="cashReserve" placeholder="5000" min="0" />
+            <small>Available cash reserve for business stability.</small>
+          </div>
+
+          <div class="field">
+            <label for="notes">Current Problems / Notes</label>
+            <textarea id="notes" placeholder="Examples: weak marketing, slow-paying clients, low margins, rising software costs..."></textarea>
+          </div>
+        </div>
+
+        <div class="button-grid">
+          <button class="btn-primary" onclick="calculatePlan()">Calculate</button>
+          <button class="btn-secondary" onclick="clearAllData()">Clear All</button>
+          <button class="btn-secondary" onclick="saveData()">Save Local</button>
+          <button class="btn-secondary" onclick="loadData()">Load Saved</button>
+          <button class="btn-primary" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn-secondary" onclick="fillDemo()">Load Demo</button>
+        </div>
+      </aside>
+
+      <main class="results">
+        <section class="card-grid">
+          <div class="metric-card">
+            <div class="metric-label">Net Cash Flow</div>
+            <div class="metric-value" id="netCashFlow">$0</div>
+            <div class="metric-hint">Revenue minus all monthly expenses.</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">Runway</div>
+            <div class="metric-value" id="runway">0 months</div>
+            <div class="metric-hint">How long reserve can support operations.</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">Cash Health Score</div>
+            <div class="metric-value" id="healthScore">0/100</div>
+            <div class="metric-hint">Overall score for business cash position.</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label">Main Diagnosis</div>
+            <div class="metric-value" id="riskCategory">—</div>
+            <div class="metric-hint">Primary pressure point hurting stability.</div>
+          </div>
+        </section>
+
+        <section class="panel section">
+          <h3 class="section-title">Business Pressure Diagnostics</h3>
+          <p class="section-sub">
+            These indicators help show where the money problem is coming from.
+          </p>
+
+          <div class="progress-item">
+            <div class="progress-head"><span>Expense Pressure</span><span id="expensePressureText">0%</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="expensePressureFill"></div></div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-head"><span>Collections Pressure</span><span id="collectionsPressureText">0%</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="collectionsPressureFill"></div></div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-head"><span>Pricing Weakness</span><span id="pricingWeaknessText">0%</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="pricingWeaknessFill"></div></div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-head"><span>Lead Flow Weakness</span><span id="leadWeaknessText">0%</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="leadWeaknessFill"></div></div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-head"><span>Client Dependency Risk</span><span id="dependencyRiskText">0%</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="dependencyRiskFill"></div></div>
+          </div>
+
+          <div class="analysis-grid">
+            <div class="soft-box">
+              <h4>Cash Health Score</h4>
+              <div class="score-ring" id="scoreRing">
+                <div class="score-center">
+                  <div class="big" id="scoreRingNumber">0</div>
+                  <div class="small">out of 100</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chart-panel">
+              <h4 style="margin-bottom: 10px;">Visual Snapshot</h4>
+              <div class="chart">
+                <div class="col">
+                  <div class="bar" id="barRevenue" style="height:10%"></div>
+                  <div class="bar-value" id="barRevenueValue">$0</div>
+                  <div class="bar-label">Revenue</div>
+                </div>
+                <div class="col">
+                  <div class="bar" id="barExpenses" style="height:10%"></div>
+                  <div class="bar-value" id="barExpensesValue">$0</div>
+                  <div class="bar-label">Expenses</div>
+                </div>
+                <div class="col">
+                  <div class="bar" id="barInvoices" style="height:10%"></div>
+                  <div class="bar-value" id="barInvoicesValue">$0</div>
+                  <div class="bar-label">Outstanding</div>
+                </div>
+                <div class="col">
+                  <div class="bar" id="barReserve" style="height:10%"></div>
+                  <div class="bar-value" id="barReserveValue">$0</div>
+                  <div class="bar-label">Reserve</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel section">
+          <h3 class="section-title">Diagnosis</h3>
+          <div class="diagnosis-box" id="diagnosisText">
+            Enter your figures and click Calculate to generate your diagnosis.
+          </div>
+          <div class="tag warn" id="diagnosisTag">Awaiting input</div>
+        </section>
+
+        <section class="panel section">
+          <h3 class="section-title">Top Immediate Actions</h3>
+          <ul class="list" id="immediateActions">
+            <li>Complete the form to receive recommended actions.</li>
+          </ul>
+        </section>
+
+        <section class="panel section">
+          <h3 class="section-title">7-Day Rescue Plan</h3>
+          <ul class="list" id="sevenDayPlan">
+            <li>Your 7-day rescue plan will appear here.</li>
+          </ul>
+        </section>
+
+        <section class="panel section">
+          <h3 class="section-title">30-Day Improvement Plan</h3>
+          <ul class="list" id="thirtyDayPlan">
+            <li>Your 30-day improvement plan will appear here.</li>
+          </ul>
+        </section>
+
+        <section class="report-box" id="reportSection">
+          <h3 class="section-title">Printable Report</h3>
+          <p class="section-sub">Use the Print / Save PDF button to export this report.</p>
+
+          <div class="report-grid">
+            <div class="report-item"><strong>Net Cash Flow:</strong> <span id="reportNet">$0</span></div>
+            <div class="report-item"><strong>Runway:</strong> <span id="reportRunway">0 months</span></div>
+            <div class="report-item"><strong>Health Score:</strong> <span id="reportHealth">0/100</span></div>
+            <div class="report-item"><strong>Main Diagnosis:</strong> <span id="reportRisk">—</span></div>
+          </div>
+
+          <div class="report-item" style="margin-bottom:12px;">
+            <strong>Diagnosis Summary</strong>
+            <p id="reportDiagnosis" style="margin-top:8px;">No diagnosis generated yet.</p>
+          </div>
+
+          <div class="report-item" style="margin-bottom:12px;">
+            <strong>Immediate Actions</strong>
+            <div id="reportImmediate" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="report-item" style="margin-bottom:12px;">
+            <strong>7-Day Plan</strong>
+            <div id="report7" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="report-item">
+            <strong>30-Day Plan</strong>
+            <div id="report30" style="margin-top:8px;"></div>
+          </div>
+        </section>
+
+        <section class="sales-section">
+          <h2>Built-In Landing Page Sales Copy</h2>
+          <p>
+            This section helps you position the app as a digital product for sale on Gumroad,
+            Payhip, your own site, or a Vercel landing page.
+          </p>
+
+          <div class="sales-grid">
+            <div class="sales-card">
+              <h3>What problem does it solve?</h3>
+              <p>
+                It helps overwhelmed business owners figure out why money feels tight,
+                where cash is leaking, and what to do first.
+              </p>
+            </div>
+            <div class="sales-card">
+              <h3>Who is it for?</h3>
+              <p>
+                Freelancers, coaches, consultants, agency owners, digital creators, and
+                service-based entrepreneurs who need a practical money-planning tool.
+              </p>
+            </div>
+            <div class="sales-card">
+              <h3>Why buy it?</h3>
+              <p>
+                Instead of guessing, users get a diagnosis, score, chart, and action plan
+                they can use immediately.
+              </p>
+            </div>
+          </div>
+
+          <div class="cta-box">
+            <div class="cta-title">Sample Offer Statement</div>
+            <p>
+              “The Cash Flow Rescue Planner Pro helps small business owners diagnose
+              financial pressure, uncover hidden money leaks, and create a realistic 30-day
+              action plan in minutes.”
+            </p>
+            <p style="margin-top:10px;">
+              <strong>Suggested bundle:</strong> App + PDF guide + user manual + case study examples.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="footer">Built for practical business problem-solving and digital product sales.</div>
+  </div>
+
+  <script>
+    function getNum(id) {
+      return Number(document.getElementById(id).value) || 0;
+    }
+
+    function money(n) {
+      return "$" + Number(n).toLocaleString(undefined, { maximumFractionDigits: 0 });
+    }
+
+    function setText(id, value) {
+      document.getElementById(id).textContent = value;
+    }
+
+    function setWidth(id, value) {
+      document.getElementById(id).style.width = Math.max(0, Math.min(100, value)) + "%";
+    }
+
+    function listHTML(items) {
+      return "<ul>" + items.map(item => "<li>" + item + "</li>").join("") + "</ul>";
+    }
+
+    function updateScoreRing(score) {
+      const deg = Math.max(0, Math.min(100, score)) * 3.6;
+      document.getElementById("scoreRing").style.background =
+        `conic-gradient(#1f6b4d 0deg, #2f8a64 ${deg}deg, #e4efe7 ${deg}deg 360deg)`;
+      document.getElementById("scoreRingNumber").textContent = score;
+    }
+
+    function calculatePlan() {
+      const businessType = document.getElementById("businessType").value;
+      const revenue = getNum("revenue");
+      const fixed = getNum("fixedExpenses");
+      const variable = getNum("variableExpenses");
+      const outstanding = getNum("outstandingInvoices");
+      const delay = getNum("paymentDelay");
+      const clients = Math.max(1, getNum("clients"));
+      const avgClient = getNum("avgRevenueClient");
+      const pricing = Math.min(10, Math.max(1, getNum("pricingConfidence") || 1));
+      const leadFlow = Math.min(10, Math.max(1, getNum("leadFlow") || 1));
+      const reserve = getNum("cashReserve");
+      const notes = document.getElementById("notes").value.trim();
+
+      const totalExpenses = fixed + variable;
+      const netCash = revenue - totalExpenses;
+      const burn = Math.max(1, totalExpenses - revenue > 0 ? totalExpenses - revenue : totalExpenses * 0.25);
+      const runway = reserve / burn;
+
+      const expensePressure = revenue > 0 ? Math.min(100, (totalExpenses / revenue) * 100) : 100;
+      const collectionsPressure = revenue > 0 ? Math.min(100, ((outstanding / revenue) * 60) + (delay * 1.2)) : 100;
+      const pricingWeakness = Math.min(100, (10 - pricing) * 10);
+      const leadWeakness = Math.min(100, (10 - leadFlow) * 10);
+      let dependencyRisk = 0;
+
+      if (revenue > 0) {
+        dependencyRisk = Math.min(100, ((avgClient / revenue) * 100) * 1.5);
+      }
+
+      let healthScore = 100
+        - (expensePressure * 0.28)
+        - (collectionsPressure * 0.20)
+        - (pricingWeakness * 0.16)
+        - (leadWeakness * 0.16)
+        - (dependencyRisk * 0.10)
+        + (runway >= 3 ? 8 : runway >= 1 ? 3 : -6)
+        + (netCash > 0 ? 8 : -8);
+
+      if (businessType === "agency") healthScore -= 2;
+      if (businessType === "coach") healthScore += 1;
+      if (businessType === "creator") healthScore -= 1;
+
+      healthScore = Math.max(0, Math.min(100, Math.round(healthScore)));
+
+      let riskCategory = "";
+      let diagnosis = "";
+      let tagClass = "warn";
+      let immediate = [];
+      let day7 = [];
+      let day30 = [];
+
+      if (healthScore >= 75) {
+        riskCategory = "Stable but inefficient";
+        diagnosis = "Your business shows reasonable stability, but you are likely leaving money on the table through avoidable inefficiencies. This is an optimization opportunity rather than an emergency.";
+        tagClass = "good";
+        immediate = [
+          "Audit the top 3 expenses and remove or renegotiate one immediately.",
+          "Raise prices for new clients, new packages, or new project scopes.",
+          "Standardize invoice reminders and payment follow-up.",
+          "Protect cash by building a stronger reserve.",
+          "Track weekly cash movement instead of waiting until month-end."
+        ];
+        day7 = [
+          "Review all tools and subscriptions for waste.",
+          "Tighten your sales and onboarding process.",
+          "Review old offers that may be underpriced.",
+          "Document your weekly financial review routine.",
+          "Create one higher-value upsell or add-on."
+        ];
+        day30 = [
+          "Increase average revenue per client.",
+          "Build a reserve target of 3–6 months of expenses.",
+          "Create a more premium version of your core offer.",
+          "Document monthly KPIs and dashboard habits.",
+          "Use better payment terms to reduce instability."
+        ];
+      } else if (collectionsPressure > 65) {
+        riskCategory = "Collections problem";
+        diagnosis = "A large part of your financial pressure is likely caused by delayed payments and uncollected receivables. You may have already earned the money, but weak collection systems are slowing cash into the business.";
+        tagClass = "bad";
+        immediate = [
+          "Contact overdue clients today with a professional reminder.",
+          "Require deposits or milestone billing on future work.",
+          "Make invoice due dates clearer and harder to ignore.",
+          "Pause unnecessary spending until receivables improve.",
+          "Create a simple collections policy and follow-up timeline."
+        ];
+        day7 = [
+          "Follow up with your top 3 overdue accounts.",
+          "Introduce late follow-up scripts and scheduled reminders.",
+          "Move new projects to partial upfront billing.",
+          "Simplify payment options to reduce friction.",
+          "Organize invoices by age and urgency."
+        ];
+        day30 = [
+          "Adopt standard client agreements with payment clauses.",
+          "Set automated reminders before and after due dates.",
+          "Remove chronic slow-pay clients if they hurt the business.",
+          "Reduce your dependency on delayed revenue.",
+          "Track average payment delay monthly."
+        ];
+      } else if (expensePressure > 85 && netCash <= 0) {
+        riskCategory = "Expense problem";
+        diagnosis = "Your expenses are putting too much pressure on the business. Before growth can help you, your financial base likely needs to become lighter and more controlled.";
+        tagClass = "bad";
+        immediate = [
+          "Freeze nonessential spending immediately.",
+          "List every recurring expense and rank it by necessity.",
+          "Pause purchases that do not create short-term revenue.",
+          "Reduce tool, marketing, or contractor waste.",
+          "Set a weekly spending limit."
+        ];
+        day7 = [
+          "Cut at least one recurring cost this week.",
+          "Renegotiate software, services, or outside help.",
+          "Separate essential costs from comfort costs.",
+          "Rebuild the budget from zero-based logic.",
+          "Match each expense to a real business outcome."
+        ];
+        day30 = [
+          "Lower your breakeven point.",
+          "Create a monthly budget ceiling.",
+          "Review margin by service or offer.",
+          "Prioritize reserve-building after cost correction.",
+          "Stop financing business chaos with uncontrolled spending."
+        ];
+      } else if (pricingWeakness > 60) {
+        riskCategory = "Pricing problem";
+        diagnosis = "Weak pricing confidence may be reducing margins and forcing you to work too hard for too little retained cash. The business may not have a sales problem as much as a value-capture problem.";
+        tagClass = "warn";
+        immediate = [
+          "Raise prices for new buyers instead of discounting.",
+          "Bundle services to increase transaction value.",
+          "Stop pricing mainly from fear or insecurity.",
+          "Clarify scope so extra work does not remain unpaid.",
+          "Review your last 5 jobs for hidden underbilling."
+        ];
+        day7 = [
+          "Create basic, standard, and premium pricing tiers.",
+          "Rewrite one core offer around value and outcomes.",
+          "Add upsells instead of reducing price.",
+          "Strengthen your results-based messaging.",
+          "Practice explaining price with confidence."
+        ];
+        day30 = [
+          "Increase average revenue per client.",
+          "Replace low-margin work with stronger-fit clients.",
+          "Track profits by offer, not only revenue.",
+          "Improve your premium positioning online.",
+          "Test a higher price on part of your pipeline."
+        ];
+      } else if (leadWeakness > 60) {
+        riskCategory = "Lead generation problem";
+        diagnosis = "Current revenue may be masking a weaker future pipeline. If you do not fix lead consistency, cash pressure can increase later even if the present month looks manageable.";
+        tagClass = "warn";
+        immediate = [
+          "Do one repeatable lead-generation action every day.",
+          "Reconnect with former clients and warm contacts.",
+          "Clarify your main offer and call to action.",
+          "Publish practical content tied to the problem you solve.",
+          "Track leads and close rate weekly."
+        ];
+        day7 = [
+          "Reach out to at least 10 warm prospects.",
+          "Improve your offer page headline and clarity.",
+          "Post 3 problem-solving pieces of content.",
+          "Ask clients for referrals and testimonials.",
+          "Narrow your message to one strong buyer type."
+        ];
+        day30 = [
+          "Build a weekly lead-generation system.",
+          "Create a lead magnet or mini diagnostic tool.",
+          "Track which channels bring real buyers.",
+          "Set conversion targets backwards from revenue goals.",
+          "Improve follow-up and call-to-close systems."
+        ];
+      } else if (healthScore < 45) {
+        riskCategory = "High-risk cash crunch";
+        diagnosis = "The business appears to be under serious short-term pressure. This is the stage where survival decisions, revenue acceleration, and strict cash control matter most.";
+        tagClass = "bad";
+        immediate = [
+          "Prioritize immediate cash over cosmetic improvements.",
+          "Collect all outstanding receivables aggressively but professionally.",
+          "Launch a fast-turn offer or quick-win service.",
+          "Cut every nonessential expense now.",
+          "Protect remaining cash reserve."
+        ];
+        day7 = [
+          "Push warm-market offers for fast revenue.",
+          "Review daily business cash position.",
+          "Reduce operating load and complexity.",
+          "Focus only on highest-probability sales actions.",
+          "Stop low-return activities."
+        ];
+        day30 = [
+          "Rebuild the business from a leaner base.",
+          "Keep only profitable services or offers.",
+          "Introduce deposits and stronger payment terms.",
+          "Correct obvious underpricing.",
+          "Maintain a weekly financial dashboard habit."
+        ];
+      } else {
+        riskCategory = "Mixed cash flow issues";
+        diagnosis = "Your business does not show one single dominant failure point. Instead, several moderate weaknesses are working together. The right solution is a coordinated clean-up plan.";
+        tagClass = "warn";
+        immediate = [
+          "Tighten collections, pricing, and spending at the same time.",
+          "Identify your top 3 cash leaks.",
+          "Set one weekly lead target and measure it.",
+          "Improve receivable speed immediately.",
+          "Review net cash flow every week."
+        ];
+        day7 = [
+          "Create a one-page money-control plan.",
+          "Follow up on all overdue money.",
+          "Adjust at least one underpriced offer.",
+          "Cancel one low-value recurring expense.",
+          "Reconnect with warm leads."
+        ];
+        day30 = [
+          "Build a monthly dashboard routine.",
+          "Improve reserves gradually.",
+          "Strengthen business terms and financial boundaries.",
+          "Improve lead consistency and conversion quality.",
+          "Review client quality and margins monthly."
+        ];
+      }
+
+      if (notes) {
+        immediate.push("Use your notes to prioritize this issue first: " + notes);
+      }
+
+      setText("netCashFlow", money(netCash));
+      setText("runway", runway.toFixed(1) + " months");
+      setText("healthScore", healthScore + "/100");
+      setText("riskCategory", riskCategory);
+
+      setText("expensePressureText", Math.round(expensePressure) + "%");
+      setText("collectionsPressureText", Math.round(collectionsPressure) + "%");
+      setText("pricingWeaknessText", Math.round(pricingWeakness) + "%");
+      setText("leadWeaknessText", Math.round(leadWeakness) + "%");
+      setText("dependencyRiskText", Math.round(dependencyRisk) + "%");
+
+      setWidth("expensePressureFill", expensePressure);
+      setWidth("collectionsPressureFill", collectionsPressure);
+      setWidth("pricingWeaknessFill", pricingWeakness);
+      setWidth("leadWeaknessFill", leadWeakness);
+      setWidth("dependencyRiskFill", dependencyRisk);
+
+      updateScoreRing(healthScore);
+
+      document.getElementById("diagnosisText").textContent = diagnosis;
+
+      const tag = document.getElementById("diagnosisTag");
+      tag.textContent = riskCategory;
+      tag.className = "tag " + tagClass;
+
+      document.getElementById("immediateActions").innerHTML = immediate.map(i => "<li>" + i + "</li>").join("");
+      document.getElementById("sevenDayPlan").innerHTML = day7.map(i => "<li>" + i + "</li>").join("");
+      document.getElementById("thirtyDayPlan").innerHTML = day30.map(i => "<li>" + i + "</li>").join("");
+
+      document.getElementById("reportNet").textContent = money(netCash);
+      document.getElementById("reportRunway").textContent = runway.toFixed(1) + " months";
+      document.getElementById("reportHealth").textContent = healthScore + "/100";
+      document.getElementById("reportRisk").textContent = riskCategory;
+      document.getElementById("reportDiagnosis").textContent = diagnosis;
+      document.getElementById("reportImmediate").innerHTML = listHTML(immediate);
+      document.getElementById("report7").innerHTML = listHTML(day7);
+      document.getElementById("report30").innerHTML = listHTML(day30);
+
+      const maxVal = Math.max(revenue, totalExpenses, outstanding, reserve, 1);
+      document.getElementById("barRevenue").style.height = ((revenue / maxVal) * 100) + "%";
+      document.getElementById("barExpenses").style.height = ((totalExpenses / maxVal) * 100) + "%";
+      document.getElementById("barInvoices").style.height = ((outstanding / maxVal) * 100) + "%";
+      document.getElementById("barReserve").style.height = ((reserve / maxVal) * 100) + "%";
+
+      setText("barRevenueValue", money(revenue));
+      setText("barExpensesValue", money(totalExpenses));
+      setText("barInvoicesValue", money(outstanding));
+      setText("barReserveValue", money(reserve));
+    }
+
+    function saveData() {
+      const data = {
+        businessType: document.getElementById("businessType").value,
+        revenue: document.getElementById("revenue").value,
+        fixedExpenses: document.getElementById("fixedExpenses").value,
+        variableExpenses: document.getElementById("variableExpenses").value,
+        outstandingInvoices: document.getElementById("outstandingInvoices").value,
+        paymentDelay: document.getElementById("paymentDelay").value,
+        clients: document.getElementById("clients").value,
+        avgRevenueClient: document.getElementById("avgRevenueClient").value,
+        pricingConfidence: document.getElementById("pricingConfidence").value,
+        leadFlow: document.getElementById("leadFlow").value,
+        cashReserve: document.getElementById("cashReserve").value,
+        notes: document.getElementById("notes").value
+      };
+      localStorage.setItem("cashFlowRescuePlannerPro", JSON.stringify(data));
+      alert("Your app data has been saved in this browser.");
+    }
+
+    function loadData() {
+      const raw = localStorage.getItem("cashFlowRescuePlannerPro");
+      if (!raw) {
+        alert("No saved data found.");
+        return;
+      }
+      const data = JSON.parse(raw);
+      Object.keys(data).forEach(key => {
+        const el = document.getElementById(key);
+        if (el) el.value = data[key];
+      });
+      calculatePlan();
+      alert("Saved data loaded.");
+    }
+
+    function clearAllData() {
+      [
+        "businessType","revenue","fixedExpenses","variableExpenses","outstandingInvoices",
+        "paymentDelay","clients","avgRevenueClient","pricingConfidence","leadFlow",
+        "cashReserve","notes"
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.tagName === "SELECT") {
+          el.selectedIndex = 0;
+        } else {
+          el.value = "";
+        }
+      });
+      localStorage.removeItem("cashFlowRescuePlannerPro");
+      location.reload();
+    }
+
+    function fillDemo() {
+      document.getElementById("businessType").value = "coach";
+      document.getElementById("revenue").value = "6500";
+      document.getElementById("fixedExpenses").value = "2200";
+      document.getElementById("variableExpenses").value = "1450";
+      document.getElementById("outstandingInvoices").value = "2800";
+      document.getElementById("paymentDelay").value = "24";
+      document.getElementById("clients").value = "4";
+      document.getElementById("avgRevenueClient").value = "1625";
+      document.getElementById("pricingConfidence").value = "4";
+      document.getElementById("leadFlow").value = "5";
+      document.getElementById("cashReserve").value = "3500";
+      document.getElementById("notes").value = "Too many slow-paying clients and underpriced offers.";
+      calculatePlan();
+    }
+  </script>
+</body>
+</html>
